@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Address Book App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-title-group">
+          <h1>Address Book</h1>
+          <span class="app-subtitle">Manage contacts, favourites & blocked</span>
+        </div>
+        <button
+          id="addContactBtn"
+          class="btn btn-primary icon-only"
+          aria-label="Add new contact"
+        >
+          +
+        </button>
+      </header>
+
+      <main class="app-main">
+        <section class="sidebar">
+          <div class="tabs">
+            <button class="tab active" data-filter="all">All</button>
+            <button class="tab" data-filter="favourites">Favourites</button>
+            <button class="tab" data-filter="blocked">Blocked</button>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search contacts..."
+              autocomplete="off"
+            />
+          </div>
+
+          <ul id="contactList" class="contact-list"></ul>
+
+          <div id="emptyState" class="empty-state hidden">
+            <p>No contacts yet.</p>
+            <p class="hint">Use the <strong>+ New Contact</strong> button to add one.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>AddressBookApp</span>
+        <span class="muted">All data is stored locally in this browser tab.</span>
+      </footer>
+    </div>
+
+    <!-- Full-screen contact sheet (single-view details + edit) -->
+    <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+    <section
+      id="detailsSheet"
+      class="sheet hidden"
+      aria-hidden="true"
+      aria-labelledby="sheetTitle"
+    >
+      <header class="sheet-header">
+        <button id="closeDetailsBtn" class="icon-btn" aria-label="Close">
+          ✕
+        </button>
+        <h2 id="sheetTitle">Contact</h2>
+      </header>
+
+      <div class="sheet-body">
+        <div id="detailBanner" class="detail-banner"></div>
+
+        <div class="sheet-header-main">
+          <div class="avatar-wrapper">
+            <div id="contactAvatar" class="avatar avatar-initials"></div>
+          </div>
+          <div class="sheet-header-text">
+            <h3 id="detailName"></h3>
+            <p id="detailCompany" class="detail-company"></p>
+            <div class="chips">
+              <span id="favChip" class="chip chip-favourite hidden">Favourite</span>
+              <span id="blockedChip" class="chip chip-blocked hidden">Blocked</span>
+            </div>
+            <div class="header-toggles">
+              <button id="favToggleBtn" class="pill-btn">Add to favourites</button>
+              <button id="blockToggleBtn" class="pill-btn pill-danger">
+                Block contact
+              </button>
+            </div>
+          </div>
+          <div class="details-header-actions">
+            <button id="editContactBtn" class="btn btn-secondary">Edit</button>
+          </div>
+        </div>
+
+        <section class="actions-row">
+          <button class="action-btn" data-action="call">
+            <span>📞</span>
+            <span>Call</span>
+          </button>
+          <button class="action-btn" data-action="message">
+            <span>💬</span>
+            <span>Message</span>
+          </button>
+          <button class="action-btn" data-action="video">
+            <span>🎥</span>
+            <span>Video</span>
+          </button>
+          <button class="action-btn" data-action="voicemail">
+            <span>🎙️</span>
+            <span>Voicemail</span>
+          </button>
+        </section>
+
+        <section id="readView" class="details-body hidden">
+          <dl class="detail-list">
+            <div class="detail-row">
+              <dt>Primary Number</dt>
+              <dd id="detailPhone"></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Second Number</dt>
+              <dd id="detailPhone2"></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Email</dt>
+              <dd id="detailEmail"></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Company</dt>
+              <dd id="detailCompanyFull"></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Notes</dt>
+              <dd id="detailNotes"></dd>
+            </div>
+          </dl>
+        </section>
+
+        <section id="editView" class="details-body hidden">
+          <form id="editForm" autocomplete="off">
+            <div class="form-grid">
+              <div class="field">
+                <label for="editFirstName">First name</label>
+                <input type="text" id="editFirstName" maxlength="40" required />
+              </div>
+              <div class="field">
+                <label for="editLastName">Last name</label>
+                <input type="text" id="editLastName" maxlength="40" />
+              </div>
+              <div class="field">
+                <label for="editPhone">Phone number</label>
+                <input type="tel" id="editPhone" maxlength="20" required />
+              </div>
+              <div class="field">
+                <label for="editPhone2">Alternative number</label>
+                <input type="tel" id="editPhone2" maxlength="20" />
+              </div>
+              <div class="field">
+                <label for="editEmail">Email</label>
+                <input type="email" id="editEmail" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="editCompany">Company name</label>
+                <input type="text" id="editCompany" maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="editNotes">Notes</label>
+                <textarea
+                  id="editNotes"
+                  rows="3"
+                  maxlength="200"
+                  placeholder="Any additional info"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="field field-inline">
+              <label class="file-label" for="editPhoto">Profile photo</label>
+              <input type="file" id="editPhoto" accept="image/*" />
+            </div>
+
+            <div class="field field-inline">
+              <label class="file-label" for="editBanner">Banner image</label>
+              <input type="file" id="editBanner" accept="image/*" />
+            </div>
+
+
+
+            <div class="edit-actions">
+              <button type="button" id="cancelEditBtn" class="btn btn-secondary">
+                Cancel
+              </button>
+              <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
